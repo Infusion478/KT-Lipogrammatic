@@ -78,7 +78,6 @@ public class Lipogrammatic : MonoBehaviour {
       {"Don't let the path make you forget where the end is."},
       {"Is it crazy how saying sentences backwards creates backwards sentences saying how crazy it is?"},
       {"Bamboozling button grid."},
-      {"Big or small; cube or ball; you only live once, but you die dice."},
       {"The conceptual jump from nothingness to emptiness is huge."},
       {"The average carrot weighs three hundred and seventy-five carats."},
       {"It will never be the future."},
@@ -94,87 +93,35 @@ public class Lipogrammatic : MonoBehaviour {
       {"Every strike brings you closer to the next solve."},
       {"Explore, Dream, Discover."},
       {"There's no joy in living your whole life on the ground."},
+      {"You have been made useful."},
+      {"No secrets here. You can quit now."},
+      {"Now it's time for everybody's favorite subject..."},
+      {"Hello, my bomb blowers and module masters!"},
+      {"Exoplanets is outer eight."},
+      {"Do you think God stays in heaven because he, too, lives in fear of what he's created?"},
+      {"Rearrange the clips in the correct order about a description of a module."},
+      {"I've uncovered several wires colored purple, red, and yellow."},
+      {"Never gonna sing in tune, never gonna flash maroon, never gonna call up Simon and show up."},
+      {"They've got allen wrenches; gerbil feeders; toilet seats; electric heaters."},
+      {"If I zoom out, you'll see why you can't see anything. It's because it's the world's largest button."},
+      {"Is that your final answer?"},
+      {"Papa Tango for Souvenir. Stage nine is a zero; going to do Countdown."},
+      {"Gotta get it, gotta go!"},
+      {"The quick brown fox- wait, I can't put that."},
+      {"Select the module, causing said module to transform, spawning spheres in a rapid fashion."},
+      {"Face and embrace the void; it'll only hurt a little."},
+      {"For the unversed, their combined aura pierces the depths of obscurity."},
+      {"You have violated an area protected by a security system!"},
+      {"Bamboozled Again? The Octadecayotton? What are you talking about? We're going to defuse The Centurion."},
+      {"All available experts have completed the Centurion."},
+      {"Done! Oh, screenshotted that."},
+      {"It IS the blue whale."},
+      {"Scrooge knew he was dead? Of course he did."},
+      {"Do not attempt to use the computer for anything else other than the entering of the code."},
+      {"First keypad: Is there a symbol with... a squid with a... with a knife?"},
    };
 
-   private List<string> usedLetters = new List<string>
-   {
-      {"ABCDEGHILMNOPRSTUVWY"},
-      {"ABEFGHILMNOPRSTUVWY"},
-      {"ABCDEFHIKLMNOPRSTUYZ"},
-      {"ACDEFGHILMNOPRSTUWYZ"},
-      {"ABCDEFGHIKLNORSTUW"},
-      {"ACEGHIKMNOPRSTVXY"},
-      {"ACDEFGHILMNOPRSTUV"},
-      {"ABDEGIJKLMNOSTUW"},
-      {"ADEFGHIKLMNOPRST"},
-      {"ACDEFHLNOPRSTUW"},
-      {"ABDEFHIJMNOPRSTUW"},
-      {"ABEGHIMNORSTUVW"},
-      {"ACDEGHILMNOSTU"},
-      {"ABDEFGHIJLMNOPRSTUWY"},
-      {"ADEFGHILMNORSTUVWY"},
-      {"ACDEFIKLMNOPRSUY"},
-      {"ADEFGHILMNOPRSTUVWYZ"},
-      {"ACEGHILMNORSTUVWY"},
-      {"ABEGHLMNORSTUWY"},
-      {"BCDEFGHILNORSTUVY"},
-      {"ABCDEGHILNORSTUWY"},
-      {"ABDEFGHILMNORTUVY"},
-      {"ACEFGHIKLMNOPRSTUVW"},
-      {"ABDEHMNORTUVY"},
-      {"ABDEFGHIKLNOSTUVY"},
-      {"ABCDEFGHILMNORSTUW"},
-      {"ABCDEGHILMNORSTUV"},
-      {"ABCDEHILMNOPRSTUYZ"},
-      {"ABDEGHIKLNORSTUWY"},
-      {"ABCDEFHIJLMNOQRSTUVW"},
-      {"ABCDEFGHILMNOPRSTUWY"},
-      {"ABEHINOQRSTU"},
-      {"ADEFGHIMNORSTUV"},
-      {"ACEGHILNORSTVW"},
-      {"ABCDEFGHILMNORSTVWY"},
-      {"ABCDFHKNORSTUWY"},
-      {"ACDEFHIJLMNOPRSTUVWY"},
-      {"ABDEFIKLNORSTUVY"},
-      {"ACDEFGHILMNORSTUVWY"},
-      {"ACDEFGHIKNORTUY"},
-      {"ABDEILMNOPSTUWY"},
-      {"ACDEIJKLMNOPRSTUW"},
-      {"CDEFGHIJMNOPRSTUWY"},
-      {"ABCDEFGHIKLMNOPRSTWXY"},
-      {"ACDEIMNOQRSUW"},
-      {"ADEINQRSTUVW"},
-      {"ACDEFGHILMNOPRSTUVXY"},
-      {"ADEFGHILMNORSTUVWX"},
-      {"CDEGHIKNOPRSTUWY"},
-      {"DIMNORSTUWY"},
-      {"ADFGHILMNORSTWY"},
-      {"ABFGILMNOSTU"},
-      {"ADEGHNORTUWY"},
-      {"ADEFHILMNOSTUY"},
-      {"BDEGHINOPQSTUVYZ"},
-      {"ABDEFGHILMNOPRSTUVY"},
-      {"BEGHILMNOPRSTUVWY"},
-      {"ADEFGHIKLMNOPRSTUWY"},
-      {"ABCDEGHIKNORSTWYZ"},
-      {"ABDGILMNORTUZ"},
-      {"ABCDEGILMNORSTUVY"},
-      {"ACEFGHIJLMNOPRSTU"},
-      {"ACDEFGHINORSTUVWY"},
-      {"BEFHILNRTUVW"},
-      {"ACEFGHILMNOPRSTUWXY"},
-      {"ADEGHILNORSTUW"},
-      {"ACEHINORST"},
-      {"ABCEFGHILNORSTUVWY"},
-      {"AEFGHINORSUWY"},
-      {"ABCEGHILMNOPRSTVWYZ"},
-      {"ABCDEHIKLNORSTUWY"},
-      {"ACDEFGHIKLMNOPSTUWY"},
-      {"ABDEGHILMNORSTUVWY"},
-      {"BCEGHIKLNORSTUVXY"},
-      {"ACDEILMOPRSVX"},
-      {"DEFGHIJLNORSTUVWY"},
-   };
+   private List<string> usedLetters = new List<string>();
 
    private char forbiddenLetter;
    private List<int> usedPhrases;
@@ -247,6 +194,16 @@ public class Lipogrammatic : MonoBehaviour {
    }
 
    void Start() {
+      for (int i = 0; i < phrases.Count; i++) {
+         usedLetters.Add("");
+         string convertedPhrase = phrases[i].ToUpperInvariant();
+         for (int j = 0; j < 26; j++) {
+            char letter = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[j];
+            if (convertedPhrase.Contains(letter))
+               usedLetters[i] += letter;
+         }
+      }
+      Debug.Log(usedLetters[0]);
       Generate();
    }
 
