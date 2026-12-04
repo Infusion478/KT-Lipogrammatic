@@ -14,7 +14,6 @@ public class Lipogrammatic : MonoBehaviour {
    
    public TextMesh Sentence;
    public KMSelectable[] Buttons;
-   public AudioClip[] Sounds;
 
    private List<string> phrases = new List<string>
    {
@@ -348,12 +347,17 @@ public class Lipogrammatic : MonoBehaviour {
    private readonly string TwitchHelpMessage = @"!{0} sustain [Sustains] | !{0} submit [Submits] | !{0} submit (glyph) [Submits said glyph]";
 #pragma warning restore 414
 
-   IEnumerator ProcessTwitchCommand (string Command) {
+   IEnumerator ProcessTwitchCommand(string Command) {
       Command = Command.Trim().ToLowerInvariant();
       yield return null;
       if (Command == "sustain") {
-         Buttons[0].OnInteract();
-         yield break;
+         if (stage == 0) {
+            Buttons[0].OnInteract();
+            yield break;
+         } else {
+            yield return "sendtochaterror You can't sustain; this is glyph submission.";
+            yield break;
+         }
       }
       if (Command == "submit") {
          if (stage == 0) {
@@ -381,7 +385,7 @@ public class Lipogrammatic : MonoBehaviour {
       Buttons[1].OnInteract();
    }
 
-   IEnumerator TwitchHandleForcedSolve () {
+   IEnumerator TwitchHandleForcedSolve() {
       if (stage == 0) {
          while (unseenLetters.Count > 1) {
             Buttons[0].OnInteract();
